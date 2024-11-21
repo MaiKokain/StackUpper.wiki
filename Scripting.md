@@ -4,6 +4,8 @@
 > [!IMPORTANT]
 > The fule must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
 
+> [!NOTE]
+> Items can be stacked up to `Integer.MAX_VALUE` or $$2^{31}-1$$ or `2147483647`, but it is not recommended to do so.
 
 > [!NOTE]
 > StackUpper also has additional commands for debugging, it is not recommended to enable it as the commands permission are zero.
