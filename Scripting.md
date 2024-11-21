@@ -1,1 +1,87 @@
-The main page about scripting on stackupper
+# Info
+- [StackUpper ANTLR4 grammar file]()
+
+> [!IMPORTANT]
+> The fule must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
+
+
+> [!NOTE]
+> StackUpper also has additional commands for debugging, it is not recommended to enable it as the commands permission are zero.
+> however, if you want to enable it launch Minecraft with the system property `stackupper.debug` to `true`.
+
+
+> [!NOTE]
+> In cases where the returned number from `assignOperation` are negative or zero, it would be set as one.
+
+> [!NOTE]
+> For regex statement, it supports/is using java regex matching.
+
+> [!NOTE]
+> For regex the symbol `*` is directly converted to `.*`
+
+### Example
+Oak Logs stack size are set to 50
+
+`id="minecraft:oak_log"->50`
+
+Any item that ends with `_leaves`, stack size are multiplied by 5
+
+`id ~= "minecraft:*_leaves" *= 5`
+
+Any items with the tag `meat` (beef, pork, etc) are added by 64
+
+`tag="meat" += 64`
+
+# The script
+
+## Supported matching type (case-insensitive)
+- ID
+  - regexless `ID = "" assignOperation NUMBER`
+  - regex `ID ~= "" assignOperation NUMBER`
+- Tag
+  - regexless `TAG = "" assignOperation NUMBER`
+  - regex `TAG ~= "" assignOperation NUMBER`
+- Size
+  - `SIZE comparisonOperator assignOperation NUMBER`
+
+## Assignment Operation
+- EQUAL `->`
+  - symbol: `->`
+  - returns the number to itemstack without any math operations.
+- MULTI `*=`
+  - symbol: `*=`
+  - `MULTI(input, maxstacksize) -> input * maxstacksize`
+- PLUS `+=`
+  - symbol: `+=`
+  - `PLUS(input, maxstacksize) -> input + maxstacksize`
+- MINUS `-=`
+  - symbol: `-=`
+  - `MINUS(input, maxstacksize) -> input - maxstacksize || maxstacksize - input`
+  - The minus has a special case where it would always be the highest number substracted by the lowest
+- DIVIDE `/=`
+  - symbol: `/=`
+  - `DIVIDE(input, maxstacksize) -> input / maxstacksize`
+  - Zeros are not allow and it will cause an ArithmeticException
+- POWER `^=`
+  - symbol: `^=`
+  - `POWER(input, maxstacksize) -> input ^ maxstacksize`
+
+## Comparison Operator
+- EQUAL `=`
+  - symbol: `=`
+  - `EQUAL(input, maxstacksize) -> input == maxstacksize`
+- NOT_EQUAL `!=`
+  - symbol: `!=`
+  - `NOT_EQUAL(input, maxstacksize) -> input != maxstacksize`
+- GREATER `>`
+  - symbol: `>`
+  - `GREATER(input, maxstacksize) -> input > maxstacksize`
+- GREATER_EQUAL `>=`
+  - symbol: `>=`
+  - `GREATER_EQUAL(input, maxstacksize) -> input >= maxstacksize`
+- LESSER `<`
+  - symbol: `<`
+  - `LESSER(input, maxstacksize) -> input < maxstacksize`
+- LESSER_EQUAL `<=`
+  - symbol: `<=`
+  - `LESSER_EQUAL(input, maxstacksize) -> input <= maxstacksize`
