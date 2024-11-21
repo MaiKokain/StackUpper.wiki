@@ -1,5 +1,5 @@
 # Info
-- [StackUpper ANTLR4 grammar file]()
+- [StackUpper ANTLR4 grammar file](https://github.com/MaiKokain/StackUpper/blob/main/src/main/antlr/StackUpper.g4)
 
 > [!IMPORTANT]
 > The fule must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
