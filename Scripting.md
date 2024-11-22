@@ -66,7 +66,7 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - Zeros are not allow and it will cause an ArithmeticException
 - POWER `^=`
   - symbol: `^=`
-  - `POWER(input, maxstacksize) -> input ^ maxstacksize`
+  - `POWER(input, maxstacksize) -> maxstacksize ^ input`
 
 ## Comparison Operator
 - EQUAL `=`
