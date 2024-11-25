@@ -47,6 +47,9 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - `SIZE comparisonOperator NUMBER assignOperation NUMBER`
 
 ## Assignment Operation
+> [!NOTE]
+> The `EQUAL` is not actually equal but more like `set to`
+
 - EQUAL `->`
   - symbol: `->`
   - returns the number to itemstack without any math operations.
