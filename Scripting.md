@@ -44,7 +44,7 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - regexless `TAG = "" assignOperation NUMBER`
   - regex `TAG ~= "" assignOperation NUMBER`
 - Size
-  - `SIZE comparisonOperator assignOperation NUMBER`
+  - `SIZE comparisonOperator NUMBER assignOperation NUMBER`
 
 ## Assignment Operation
 - EQUAL `->`
