@@ -2,7 +2,7 @@
 - [StackUpper ANTLR4 grammar file](https://github.com/MaiKokain/StackUpper/blob/main/src/main/antlr/StackUpper.g4)
 
 > [!IMPORTANT]
-> The fule must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
+> The file must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
 
 > [!NOTE]
 > Items can be stacked up to `Integer.MAX_VALUE` or $$2^{31}-1$$ or `2147483647`, but it is not recommended to do so.
