@@ -52,7 +52,9 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
 
 > [!NOTE]
 > Terms for operation functions
-> `input` in assignOperation and comparisonOperator is the number you set in the script. 
+>
+> `input` in assignOperation and comparisonOperator is the number you set in the script.
+>
 > `maxstacksize` is the max stack of the item.
 
 ## Assignment Operation
@@ -78,8 +80,7 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - Zeros are not allow and it will cause an ArithmeticException
 - POWER `^=`
   - symbol: `^=`
-  - `POWER(input, maxstacksize) -> maxstacksize 
-> `input` in assignOperation and comparisonOperator^ input`
+  - `POWER(input, maxstacksize) -> maxstacksize `
 
 ## Comparison Operator
 - EQUAL `=`
