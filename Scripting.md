@@ -3,6 +3,10 @@
 
 > [!IMPORTANT]
 > The file must either end with `.su` or `.stackupper` and must be located in `config/stackupper/`.
+> 
+> Windows user make sure your files are not ending in `<name>.<su|stackupper>.txt`, it has to be exactly `<name>.<su|stackupper>`. You can check this by enabling file name extensions in explorer. 
+> 
+> Guide: https://support.microsoft.com/en-us/windows/common-file-name-extensions-in-windows-da4a4430-8e76-89c5-59f7-1cdbbc75cb01
 
 > [!NOTE]
 > Items can be stacked up to `Integer.MAX_VALUE` or $$2^{31}-1$$ or `2147483647`, but it is not recommended to do so.
@@ -44,7 +48,12 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - regexless `TAG = "" assignOperation NUMBER`
   - regex `TAG ~= "" assignOperation NUMBER`
 - Size
-  - `SIZE comparisonOperator NUMBER assignOperation NUMBER`
+  - `SIZE comparisonOperator NUMBER(1) assignOperation NUMBER(2)`
+
+> [!NOTE]
+> Terms for operation functions
+> `input` in assignOperation and comparisonOperator is the number you set in the script. 
+> `maxstacksize` is the max stack of the item.
 
 ## Assignment Operation
 > [!NOTE]
@@ -69,7 +78,8 @@ Any items with the tag `meat` (beef, pork, etc) are added by 64
   - Zeros are not allow and it will cause an ArithmeticException
 - POWER `^=`
   - symbol: `^=`
-  - `POWER(input, maxstacksize) -> maxstacksize ^ input`
+  - `POWER(input, maxstacksize) -> maxstacksize 
+> `input` in assignOperation and comparisonOperator^ input`
 
 ## Comparison Operator
 - EQUAL `=`
